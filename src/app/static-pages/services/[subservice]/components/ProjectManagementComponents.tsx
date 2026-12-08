@@ -7,6 +7,7 @@ import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TextAreaField } from "@/components/TextAreaField";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 
 // 1. ProjectHeroCMS
 export function ProjectHeroCMS({ saveUrl }: { saveUrl: string }) {
@@ -274,14 +275,16 @@ export function PhilosophySectionCMS({ saveUrl }: { saveUrl: string }) {
             ))}
           </div>
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <h4 className="text-sm font-bold text-gray-700">
               Strategic Alignment Features
             </h4>
             {formData.features.map((feat, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="flex flex-col gap-4 pb-4 border-b last:border-0 border-gray-100"
+                title={`Feature #${i + 1}`}
+                subtitle={feat.title}
+                badgeColorClass="text-gray-500"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
@@ -310,7 +313,7 @@ export function PhilosophySectionCMS({ saveUrl }: { saveUrl: string }) {
                   required
                   rows={3}
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -417,16 +420,15 @@ export function CoreOfferingsCMS({ saveUrl }: { saveUrl: string }) {
             rows={2}
           />
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <h4 className="text-sm font-bold text-gray-700">Services List</h4>
             {formData.offerings.map((offering, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b last:border-0 border-gray-100 pb-4 last:pb-0 flex flex-col gap-3"
+                title={`Service offering #${i + 1}`}
+                subtitle={offering.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400 font-medium">
-                  Service offering #{i + 1}
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -454,7 +456,7 @@ export function CoreOfferingsCMS({ saveUrl }: { saveUrl: string }) {
                   required
                   rows={2}
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

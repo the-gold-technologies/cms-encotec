@@ -16,33 +16,40 @@ const defaultFormData = {
   emptyMessage: "",
   caseStudiesTagline: "Proven Field Engineering",
   caseStudiesHeading: "Case Studies",
-  caseStudiesSubtitle: "Real-world plant turnarounds, commissioning feats, and efficiency audits across thermal and renewable infrastructure.",
+  caseStudiesSubtitle:
+    "Real-world plant turnarounds, commissioning feats, and efficiency audits across thermal and renewable infrastructure.",
   caseStudiesViewAllText: "View All Case Studies",
 
   newsTagline: "Corporate & Industry Updates",
   newsHeading: "News & Announcements",
-  newsSubtitle: "Stay updated with corporate milestones, contract awards, and energy sector developments.",
+  newsSubtitle:
+    "Stay updated with corporate milestones, contract awards, and energy sector developments.",
   newsViewAllText: "View All News",
 
   blogsTagline: "Engineering Thought Leadership",
   blogsHeading: "Blogs & Technical Articles",
-  blogsSubtitle: "Insightful engineering commentary on the owner’s mindset, the renewable transition, and critical utility care.",
+  blogsSubtitle:
+    "Insightful engineering commentary on the owner’s mindset, the renewable transition, and critical utility care.",
   blogsViewAllText: "View All Articles",
   caseStudiesCtaTagline: "Have a Complex Power Asset Challenge?",
-  caseStudiesCtaHeading: "Let our engineering specialists review your plant specs.",
-  caseStudiesCtaDescription: "From supercritical boiler turnarounds to EHV substation diagnostics, Encotec delivers owner-mindset stewardship for mission-critical infrastructure.",
+  caseStudiesCtaHeading:
+    "Let our engineering specialists review your plant specs.",
+  caseStudiesCtaDescription:
+    "From supercritical boiler turnarounds to EHV substation diagnostics, Encotec delivers owner-mindset stewardship for mission-critical infrastructure.",
   caseStudiesCtaButtonText: "Contact Our Engineers",
   caseStudiesCtaButtonLink: "/contact",
 
   newsCtaTagline: "Press & Media Relations",
   newsCtaHeading: "Need official commentary or executive interviews?",
-  newsCtaDescription: "Reach out to Encotec’s communications office for official statements, media packs, and event participation.",
+  newsCtaDescription:
+    "Reach out to Encotec’s communications office for official statements, media packs, and event participation.",
   newsCtaButtonText: "Get In Touch",
   newsCtaButtonLink: "/contact",
 
   blogsCtaTagline: "Engineering Thought Leadership",
   blogsCtaHeading: "Want deeper technical insights directly in your inbox?",
-  blogsCtaDescription: "Connect with our advisory teams to receive whitepapers, turbine performance analyses, and power grid modernization frameworks.",
+  blogsCtaDescription:
+    "Connect with our advisory teams to receive whitepapers, turbine performance analyses, and power grid modernization frameworks.",
   blogsCtaButtonText: "Contact Advisory Team",
   blogsCtaButtonLink: "/contact",
   articles: [
@@ -59,45 +66,45 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
           items: [
             "Zero lost-time incidents during the entire 18-month execution phase.",
             "Achieved 100% first-time-right welding quality on critical high-pressure joints.",
-            "Completed the commissioning phase 2 weeks ahead of the baseline schedule."
-          ]
+            "Completed the commissioning phase 2 weeks ahead of the baseline schedule.",
+          ],
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 2,
@@ -112,45 +119,45 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
           items: [
             "Precision Maintenance: From the boilers and turbines to the critical balance of plant (BOP) equipment.",
             "Smart Planning: We utilize condition monitoring and meticulous O&M planning to address potential issues before they cause downtime.",
-            "Expert Overhauling: We manage both annual and major capital overhauling, ensuring the plant's long-term health and performance."
-          ]
+            "Expert Overhauling: We manage both annual and major capital overhauling, ensuring the plant's long-term health and performance.",
+          ],
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 3,
@@ -165,45 +172,45 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
           items: [
             "Site-Specific Design: We started with a detailed design review tailored to the unique site conditions.",
             "Full-Scale Erection: Our engineers handled the mounting of polycrystalline modules, complex cabling, and the installation of array junction boxes and inverters.",
-            "Grid Readiness: We concluded with rigorous testing and commissioning, ensuring the project was perfectly synchronized with the grid."
-          ]
+            "Grid Readiness: We concluded with rigorous testing and commissioning, ensuring the project was perfectly synchronized with the grid.",
+          ],
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 4,
@@ -218,45 +225,45 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
           items: [
             "High-Voltage Assets: Operation and maintenance of both Air Insulated (AIS) and Gas Insulated (GIS) substations.",
             "Uninterrupted Support: Managing DG sets and critical terminal blocks to ensure power is always available, even in emergencies.",
-            "Safety First: Our work includes managing Fire Protection Systems (FPS) and Public Health Engineering (PHE) for both landside and airside facilities."
-          ]
+            "Safety First: Our work includes managing Fire Protection Systems (FPS) and Public Health Engineering (PHE) for both landside and airside facilities.",
+          ],
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 5,
@@ -271,21 +278,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 6,
@@ -300,21 +307,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 7,
@@ -329,21 +336,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 8,
@@ -358,21 +365,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 9,
@@ -387,21 +394,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 10,
@@ -416,21 +423,21 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 11,
@@ -445,29 +452,29 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 12,
@@ -482,29 +489,29 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
+          text: "",
+        },
+      ],
     },
     {
       id: 13,
@@ -519,39 +526,42 @@ const defaultFormData = {
       content: [
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
+          text: "",
         },
         {
           type: "",
-          text: ""
-        }
-      ]
-    }
-  ]
+          text: "",
+        },
+      ],
+    },
+  ],
 };
 
 export function ArticlesListCMS() {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(defaultFormData);
   const [isSaving, setIsSaving] = useState(false);
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>("All");
-  const [collapsedArticles, setCollapsedArticles] = useState<Record<number, boolean>>({});
+  const [activeCategoryFilter, setActiveCategoryFilter] =
+    useState<string>("All");
+  const [expandedArticles, setExpandedArticles] = useState<
+    Record<number, boolean>
+  >({});
 
   useEffect(() => {
     fetchWithCache("/api/insights")
@@ -579,7 +589,7 @@ export function ArticlesListCMS() {
   ) => {
     setFormData((prev) => {
       const updatedList = prev.articles.map((art: any) =>
-        art.id === articleId ? { ...art, [field]: value } : art
+        art.id === articleId ? { ...art, [field]: value } : art,
       );
       return { ...prev, articles: updatedList };
     });
@@ -588,7 +598,7 @@ export function ArticlesListCMS() {
   const handleContentBlocksChange = (articleId: number, newBlocks: any[]) => {
     setFormData((prev) => {
       const updatedList = prev.articles.map((art: any) =>
-        art.id === articleId ? { ...art, content: newBlocks } : art
+        art.id === articleId ? { ...art, content: newBlocks } : art,
       );
       return { ...prev, articles: updatedList };
     });
@@ -596,9 +606,15 @@ export function ArticlesListCMS() {
 
   const addArticle = (category: string = "News") => {
     setFormData((prev) => {
-      let maxId = prev.articles.length > 0 ? Math.max(...prev.articles.map((a: any) => a.id || 0)) : 0;
+      let maxId =
+        prev.articles.length > 0
+          ? Math.max(...prev.articles.map((a: any) => a.id || 0))
+          : 0;
       const today = new Date();
-      const monthYear = today.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      const monthYear = today.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+      });
       maxId += 1;
       const slugPrefix = category.toLowerCase().replace(/\s+/g, "-");
       const newItem = {
@@ -610,11 +626,18 @@ export function ArticlesListCMS() {
         date: monthYear,
         location: category === "Case Study" ? "India" : "",
         readTime: category === "Blog" ? "5 min read" : "",
-        image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=2400",
+        image:
+          "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=2400",
         content: [
-          { type: "paragraph", text: "Write article introduction paragraph here..." },
+          {
+            type: "paragraph",
+            text: "Write article introduction paragraph here...",
+          },
           { type: "heading", text: "Why It Matters to Encotec" },
-          { type: "paragraph", text: "Explain the technical relevance and business impact..." },
+          {
+            type: "paragraph",
+            text: "Explain the technical relevance and business impact...",
+          },
         ],
       };
 
@@ -640,18 +663,22 @@ export function ArticlesListCMS() {
   };
 
   const toggleCollapse = (articleId: number) => {
-    setCollapsedArticles((prev) => ({
+    setExpandedArticles((prev) => ({
       ...prev,
       [articleId]: !prev[articleId],
     }));
   };
 
   const setAllCollapsed = (collapsed: boolean) => {
+    if (collapsed) {
+      setExpandedArticles({});
+      return;
+    }
     const newState: Record<number, boolean> = {};
     formData.articles.forEach((a: any) => {
-      newState[a.id] = collapsed;
+      newState[a.id] = true;
     });
-    setCollapsedArticles(newState);
+    setExpandedArticles(newState);
   };
 
   const handleSave = async () => {
@@ -662,7 +689,9 @@ export function ArticlesListCMS() {
         try {
           JSON.parse(art.rawContent);
         } catch (e) {
-          errors.push(`Article #${i + 1} (${art.title}) has invalid Content JSON syntax`);
+          errors.push(
+            `Article #${i + 1} (${art.title}) has invalid Content JSON syntax`,
+          );
         }
       }
     });
@@ -683,7 +712,8 @@ export function ArticlesListCMS() {
         const { rawContent, ...rest } = art;
         return {
           ...rest,
-          image: uploadedUrls[i] || (typeof art.image === "string" ? art.image : ""),
+          image:
+            uploadedUrls[i] || (typeof art.image === "string" ? art.image : ""),
         };
       });
 
@@ -719,9 +749,15 @@ export function ArticlesListCMS() {
     return art.category === activeCategoryFilter;
   });
 
-  const countCaseStudies = formData.articles.filter((a: any) => a.category === "Case Study").length;
-  const countNews = formData.articles.filter((a: any) => a.category === "News").length;
-  const countBlogs = formData.articles.filter((a: any) => a.category === "Blog").length;
+  const countCaseStudies = formData.articles.filter(
+    (a: any) => a.category === "Case Study",
+  ).length;
+  const countNews = formData.articles.filter(
+    (a: any) => a.category === "News",
+  ).length;
+  const countBlogs = formData.articles.filter(
+    (a: any) => a.category === "Blog",
+  ).length;
 
   const renderAddButton = () => (
     <button
@@ -756,7 +792,8 @@ export function ArticlesListCMS() {
 
           <div className="p-6 bg-gray-50/60 rounded-xl border border-gray-200 flex flex-col gap-6">
             <h4 className="text-sm font-bold text-gray-900 border-b border-gray-200 pb-2">
-              Category Sections Headings & Descriptions (Overview & Category Pages)
+              Category Sections Headings & Descriptions (Overview & Category
+              Pages)
             </h4>
 
             {/* Case Studies */}
@@ -765,21 +802,30 @@ export function ArticlesListCMS() {
                 label="Case Studies Tagline"
                 name="caseStudiesTagline"
                 value={(formData as any).caseStudiesTagline || ""}
-                onChange={(e) => handleConfigFieldChange("caseStudiesTagline", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("caseStudiesTagline", e.target.value)
+                }
                 placeholder="e.g. Proven Field Engineering"
               />
               <InputField
                 label="Case Studies Section Heading"
                 name="caseStudiesHeading"
                 value={(formData as any).caseStudiesHeading || ""}
-                onChange={(e) => handleConfigFieldChange("caseStudiesHeading", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("caseStudiesHeading", e.target.value)
+                }
                 placeholder="e.g. Case Studies"
               />
               <InputField
                 label="Case Studies View All Button Label"
                 name="caseStudiesViewAllText"
                 value={(formData as any).caseStudiesViewAllText || ""}
-                onChange={(e) => handleConfigFieldChange("caseStudiesViewAllText", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange(
+                    "caseStudiesViewAllText",
+                    e.target.value,
+                  )
+                }
                 placeholder="e.g. View All Case Studies"
               />
               <div className="md:col-span-2">
@@ -787,43 +833,75 @@ export function ArticlesListCMS() {
                   label="Case Studies Subtitle / Description"
                   name="caseStudiesSubtitle"
                   value={(formData as any).caseStudiesSubtitle || ""}
-                  onChange={(e) => handleConfigFieldChange("caseStudiesSubtitle", e.target.value)}
+                  onChange={(e) =>
+                    handleConfigFieldChange(
+                      "caseStudiesSubtitle",
+                      e.target.value,
+                    )
+                  }
                   placeholder="e.g. Real-world plant turnarounds, commissioning feats, and efficiency audits across thermal and renewable infrastructure."
                 />
               </div>
               {/* Case Studies Subpage Bottom CTA Banner */}
               <div className="md:col-span-2 pt-2 border-t border-gray-100 flex flex-col gap-3">
-                <span className="text-xs font-bold text-brand-pink uppercase tracking-wider">Case Studies Page Bottom CTA Banner</span>
+                <span className="text-xs font-bold text-brand-pink uppercase tracking-wider">
+                  Case Studies Page Bottom CTA Banner
+                </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="CTA Tagline"
                     value={(formData as any).caseStudiesCtaTagline || ""}
-                    onChange={(e) => handleConfigFieldChange("caseStudiesCtaTagline", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "caseStudiesCtaTagline",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. Have a Complex Power Asset Challenge?"
                   />
                   <InputField
                     label="CTA Heading"
                     value={(formData as any).caseStudiesCtaHeading || ""}
-                    onChange={(e) => handleConfigFieldChange("caseStudiesCtaHeading", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "caseStudiesCtaHeading",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. Let our engineering specialists review your plant specs."
                   />
                   <InputField
                     label="CTA Button Label"
                     value={(formData as any).caseStudiesCtaButtonText || ""}
-                    onChange={(e) => handleConfigFieldChange("caseStudiesCtaButtonText", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "caseStudiesCtaButtonText",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. Contact Our Engineers"
                   />
                   <InputField
                     label="CTA Button Link URL"
                     value={(formData as any).caseStudiesCtaButtonLink || ""}
-                    onChange={(e) => handleConfigFieldChange("caseStudiesCtaButtonLink", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "caseStudiesCtaButtonLink",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. /contact"
                   />
                   <div className="md:col-span-2">
                     <TextAreaField
                       label="CTA Description Summary"
                       value={(formData as any).caseStudiesCtaDescription || ""}
-                      onChange={(e) => handleConfigFieldChange("caseStudiesCtaDescription", e.target.value)}
+                      onChange={(e) =>
+                        handleConfigFieldChange(
+                          "caseStudiesCtaDescription",
+                          e.target.value,
+                        )
+                      }
                       placeholder="e.g. From supercritical boiler turnarounds to EHV substation diagnostics, Encotec delivers owner-mindset stewardship for mission-critical infrastructure."
                       rows={2}
                     />
@@ -838,21 +916,27 @@ export function ArticlesListCMS() {
                 label="News Tagline"
                 name="newsTagline"
                 value={(formData as any).newsTagline || ""}
-                onChange={(e) => handleConfigFieldChange("newsTagline", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("newsTagline", e.target.value)
+                }
                 placeholder="e.g. Corporate & Industry Updates"
               />
               <InputField
                 label="News Section Heading"
                 name="newsHeading"
                 value={(formData as any).newsHeading || ""}
-                onChange={(e) => handleConfigFieldChange("newsHeading", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("newsHeading", e.target.value)
+                }
                 placeholder="e.g. News & Announcements"
               />
               <InputField
                 label="News View All Button Label"
                 name="newsViewAllText"
                 value={(formData as any).newsViewAllText || ""}
-                onChange={(e) => handleConfigFieldChange("newsViewAllText", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("newsViewAllText", e.target.value)
+                }
                 placeholder="e.g. View All News"
               />
               <div className="md:col-span-2">
@@ -860,43 +944,66 @@ export function ArticlesListCMS() {
                   label="News Subtitle / Description"
                   name="newsSubtitle"
                   value={(formData as any).newsSubtitle || ""}
-                  onChange={(e) => handleConfigFieldChange("newsSubtitle", e.target.value)}
+                  onChange={(e) =>
+                    handleConfigFieldChange("newsSubtitle", e.target.value)
+                  }
                   placeholder="e.g. Stay updated with corporate milestones, contract awards, and energy sector developments."
                 />
               </div>
               {/* News Subpage Bottom CTA Banner */}
               <div className="md:col-span-2 pt-2 border-t border-gray-100 flex flex-col gap-3">
-                <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">News & Updates Page Bottom CTA Banner</span>
+                <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
+                  News & Updates Page Bottom CTA Banner
+                </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="CTA Tagline"
                     value={(formData as any).newsCtaTagline || ""}
-                    onChange={(e) => handleConfigFieldChange("newsCtaTagline", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange("newsCtaTagline", e.target.value)
+                    }
                     placeholder="e.g. Press & Media Relations"
                   />
                   <InputField
                     label="CTA Heading"
                     value={(formData as any).newsCtaHeading || ""}
-                    onChange={(e) => handleConfigFieldChange("newsCtaHeading", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange("newsCtaHeading", e.target.value)
+                    }
                     placeholder="e.g. Need official commentary or executive interviews?"
                   />
                   <InputField
                     label="CTA Button Label"
                     value={(formData as any).newsCtaButtonText || ""}
-                    onChange={(e) => handleConfigFieldChange("newsCtaButtonText", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "newsCtaButtonText",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. Get In Touch"
                   />
                   <InputField
                     label="CTA Button Link URL"
                     value={(formData as any).newsCtaButtonLink || ""}
-                    onChange={(e) => handleConfigFieldChange("newsCtaButtonLink", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "newsCtaButtonLink",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. /contact"
                   />
                   <div className="md:col-span-2">
                     <TextAreaField
                       label="CTA Description Summary"
                       value={(formData as any).newsCtaDescription || ""}
-                      onChange={(e) => handleConfigFieldChange("newsCtaDescription", e.target.value)}
+                      onChange={(e) =>
+                        handleConfigFieldChange(
+                          "newsCtaDescription",
+                          e.target.value,
+                        )
+                      }
                       placeholder="e.g. Reach out to Encotec’s communications office for official statements, media packs, and event participation."
                       rows={2}
                     />
@@ -911,21 +1018,27 @@ export function ArticlesListCMS() {
                 label="Blogs Tagline"
                 name="blogsTagline"
                 value={(formData as any).blogsTagline || ""}
-                onChange={(e) => handleConfigFieldChange("blogsTagline", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("blogsTagline", e.target.value)
+                }
                 placeholder="e.g. Engineering Thought Leadership"
               />
               <InputField
                 label="Blogs Section Heading"
                 name="blogsHeading"
                 value={(formData as any).blogsHeading || ""}
-                onChange={(e) => handleConfigFieldChange("blogsHeading", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("blogsHeading", e.target.value)
+                }
                 placeholder="e.g. Blogs & Technical Articles"
               />
               <InputField
                 label="Blogs View All Button Label"
                 name="blogsViewAllText"
                 value={(formData as any).blogsViewAllText || ""}
-                onChange={(e) => handleConfigFieldChange("blogsViewAllText", e.target.value)}
+                onChange={(e) =>
+                  handleConfigFieldChange("blogsViewAllText", e.target.value)
+                }
                 placeholder="e.g. View All Articles"
               />
               <div className="md:col-span-2">
@@ -933,43 +1046,66 @@ export function ArticlesListCMS() {
                   label="Blogs Subtitle / Description"
                   name="blogsSubtitle"
                   value={(formData as any).blogsSubtitle || ""}
-                  onChange={(e) => handleConfigFieldChange("blogsSubtitle", e.target.value)}
+                  onChange={(e) =>
+                    handleConfigFieldChange("blogsSubtitle", e.target.value)
+                  }
                   placeholder="e.g. Insightful engineering commentary on the owner’s mindset, the renewable transition, and critical utility care."
                 />
               </div>
               {/* Blogs Subpage Bottom CTA Banner */}
               <div className="md:col-span-2 pt-2 border-t border-gray-100 flex flex-col gap-3">
-                <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Blogs & Articles Page Bottom CTA Banner</span>
+                <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">
+                  Blogs & Articles Page Bottom CTA Banner
+                </span>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="CTA Tagline"
                     value={(formData as any).blogsCtaTagline || ""}
-                    onChange={(e) => handleConfigFieldChange("blogsCtaTagline", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange("blogsCtaTagline", e.target.value)
+                    }
                     placeholder="e.g. Engineering Thought Leadership"
                   />
                   <InputField
                     label="CTA Heading"
                     value={(formData as any).blogsCtaHeading || ""}
-                    onChange={(e) => handleConfigFieldChange("blogsCtaHeading", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange("blogsCtaHeading", e.target.value)
+                    }
                     placeholder="e.g. Want deeper technical insights directly in your inbox?"
                   />
                   <InputField
                     label="CTA Button Label"
                     value={(formData as any).blogsCtaButtonText || ""}
-                    onChange={(e) => handleConfigFieldChange("blogsCtaButtonText", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "blogsCtaButtonText",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. Contact Advisory Team"
                   />
                   <InputField
                     label="CTA Button Link URL"
                     value={(formData as any).blogsCtaButtonLink || ""}
-                    onChange={(e) => handleConfigFieldChange("blogsCtaButtonLink", e.target.value)}
+                    onChange={(e) =>
+                      handleConfigFieldChange(
+                        "blogsCtaButtonLink",
+                        e.target.value,
+                      )
+                    }
                     placeholder="e.g. /contact"
                   />
                   <div className="md:col-span-2">
                     <TextAreaField
                       label="CTA Description Summary"
                       value={(formData as any).blogsCtaDescription || ""}
-                      onChange={(e) => handleConfigFieldChange("blogsCtaDescription", e.target.value)}
+                      onChange={(e) =>
+                        handleConfigFieldChange(
+                          "blogsCtaDescription",
+                          e.target.value,
+                        )
+                      }
                       placeholder="e.g. Connect with our advisory teams to receive whitepapers, turbine performance analyses, and power grid modernization frameworks."
                       rows={2}
                     />
@@ -1035,11 +1171,12 @@ export function ArticlesListCMS() {
           <div className="flex flex-col gap-6">
             {filteredArticles.length === 0 ? (
               <div className="p-8 text-center bg-gray-50 rounded-xl border border-dashed border-gray-300 text-gray-500 text-sm">
-                No articles match category filter &quot;{activeCategoryFilter}&quot;.
+                No articles match category filter &quot;{activeCategoryFilter}
+                &quot;.
               </div>
             ) : (
               filteredArticles.map((art: any) => {
-                const isCollapsed = !!collapsedArticles[art.id];
+                const isCollapsed = !expandedArticles[art.id];
                 return (
                   <div
                     key={art.id}
@@ -1052,8 +1189,8 @@ export function ArticlesListCMS() {
                             art.category === "Case Study"
                               ? "bg-blue-100 text-blue-700"
                               : art.category === "News"
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "bg-purple-100 text-purple-700"
+                                ? "bg-emerald-100 text-emerald-700"
+                                : "bg-purple-100 text-purple-700"
                           }`}
                         >
                           {art.category || "Uncategorized"}
@@ -1068,9 +1205,15 @@ export function ArticlesListCMS() {
                           type="button"
                           onClick={() => toggleCollapse(art.id)}
                           className="p-1.5 text-gray-500 hover:text-gray-900 hover:bg-gray-200/60 rounded-lg transition-colors"
-                          title={isCollapsed ? "Expand Article" : "Collapse Article"}
+                          title={
+                            isCollapsed ? "Expand Article" : "Collapse Article"
+                          }
                         >
-                          {isCollapsed ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+                          {isCollapsed ? (
+                            <ChevronDown size={18} />
+                          ) : (
+                            <ChevronUp size={18} />
+                          )}
                         </button>
                         <button
                           type="button"
@@ -1090,7 +1233,11 @@ export function ArticlesListCMS() {
                             label="Article Title"
                             value={art.title}
                             onChange={(e) =>
-                              handleArticleFieldChange(art.id, "title", e.target.value)
+                              handleArticleFieldChange(
+                                art.id,
+                                "title",
+                                e.target.value,
+                              )
                             }
                             placeholder="e.g. Obra 'C' Thermal Plant Erection & Commissioning"
                             required
@@ -1106,7 +1253,7 @@ export function ArticlesListCMS() {
                                 handleArticleFieldChange(
                                   art.id,
                                   "category",
-                                  e.target.value
+                                  e.target.value,
                                 )
                               }
                               className="w-full px-4 py-3 bg-white border border-gray-200 focus:outline-none focus:border-brand-pink transition-colors text-sm rounded-lg"
@@ -1123,7 +1270,11 @@ export function ArticlesListCMS() {
                             label="Unique URL Slug"
                             value={art.slug}
                             onChange={(e) =>
-                              handleArticleFieldChange(art.id, "slug", e.target.value)
+                              handleArticleFieldChange(
+                                art.id,
+                                "slug",
+                                e.target.value,
+                              )
                             }
                             placeholder="e.g. obra-c-thermal-success"
                             required
@@ -1144,7 +1295,11 @@ export function ArticlesListCMS() {
                             label="Display Date (e.g. August 17, 2026)"
                             value={art.date}
                             onChange={(e) =>
-                              handleArticleFieldChange(art.id, "date", e.target.value)
+                              handleArticleFieldChange(
+                                art.id,
+                                "date",
+                                e.target.value,
+                              )
                             }
                             placeholder="e.g. August 17, 2026"
                             required
@@ -1154,7 +1309,11 @@ export function ArticlesListCMS() {
                             label="Location (optional)"
                             value={art.location || ""}
                             onChange={(e) =>
-                              handleArticleFieldChange(art.id, "location", e.target.value)
+                              handleArticleFieldChange(
+                                art.id,
+                                "location",
+                                e.target.value,
+                              )
                             }
                             placeholder="e.g. Uttar Pradesh, India"
                           />
@@ -1163,7 +1322,11 @@ export function ArticlesListCMS() {
                             label="Read Time (optional, e.g. 6 min read)"
                             value={art.readTime || ""}
                             onChange={(e) =>
-                              handleArticleFieldChange(art.id, "readTime", e.target.value)
+                              handleArticleFieldChange(
+                                art.id,
+                                "readTime",
+                                e.target.value,
+                              )
                             }
                             placeholder="e.g. 6 min read"
                           />
@@ -1173,7 +1336,11 @@ export function ArticlesListCMS() {
                           label="Short Description Summary"
                           value={art.description}
                           onChange={(e) =>
-                            handleArticleFieldChange(art.id, "description", e.target.value)
+                            handleArticleFieldChange(
+                              art.id,
+                              "description",
+                              e.target.value,
+                            )
                           }
                           placeholder="e.g. Overview summary of the project execution, milestones, and engineering impact..."
                           rows={2}
@@ -1182,7 +1349,9 @@ export function ArticlesListCMS() {
 
                         <ContentBlocksEditor
                           blocks={art.content || []}
-                          onChange={(newBlocks) => handleContentBlocksChange(art.id, newBlocks)}
+                          onChange={(newBlocks) =>
+                            handleContentBlocksChange(art.id, newBlocks)
+                          }
                         />
                       </>
                     )}

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -135,20 +136,15 @@ export function CareersProcessCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {formData.processSteps.map((step, idx) => (
-              <div
+              <CollapsibleCard
                 key={idx}
-                className="p-4 border border-gray-100 rounded-xl flex flex-col gap-4 relative"
+                title={`Step #${idx + 1}`}
+                subtitle={step.title}
+                onDelete={() => removeStep(idx)}
+                deleteTitle="Remove Step"
               >
-                <button
-                  onClick={() => removeStep(idx)}
-                  className="absolute top-2 right-2 text-gray-400 hover:text-red-500 transition-colors"
-                  title="Remove Step"
-                >
-                  <Trash2 size={16} />
-                </button>
-
                 <InputField
                   label={`Step #${idx + 1} Title`}
                   name={`title-${idx}`}
@@ -169,7 +165,7 @@ export function CareersProcessCMS() {
                   rows={2}
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

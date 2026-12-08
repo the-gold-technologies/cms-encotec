@@ -7,6 +7,7 @@ import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TextAreaField } from "@/components/TextAreaField";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 
 // 1. SourcingHeroCMS
 export function SourcingHeroCMS({ saveUrl }: { saveUrl: string }) {
@@ -17,7 +18,7 @@ export function SourcingHeroCMS({ saveUrl }: { saveUrl: string }) {
     label: "",
     headingPart1: "",
     headingHighlight: "",
-    description: ""
+    description: "",
   });
 
   useEffect(() => {
@@ -29,14 +30,16 @@ export function SourcingHeroCMS({ saveUrl }: { saveUrl: string }) {
             label: sectionData.label || "",
             headingPart1: sectionData.headingPart1 || "",
             headingHighlight: sectionData.headingHighlight || "",
-            description: sectionData.description || ""
+            description: sectionData.description || "",
           });
         }
       })
       .catch(console.error);
   }, [saveUrl]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -48,7 +51,7 @@ export function SourcingHeroCMS({ saveUrl }: { saveUrl: string }) {
       const res = await fetch(saveUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ section: "SourcingHero", content: formData })
+        body: JSON.stringify({ section: "SourcingHero", content: formData }),
       });
       const json = await res.json();
       if (json.success) {
@@ -74,15 +77,46 @@ export function SourcingHeroCMS({ saveUrl }: { saveUrl: string }) {
       />
       {isOpen && (
         <div className="flex flex-col gap-6 pt-6">
-          <InputField label="Hero Label" name="label" value={formData.label} onChange={handleChange} required />
+          <InputField
+            label="Hero Label"
+            name="label"
+            value={formData.label}
+            onChange={handleChange}
+            required
+          />
           <div className="flex flex-col md:flex-row gap-6 w-full">
-            <InputField label="Heading Part 1 (Normal)" name="headingPart1" value={formData.headingPart1} onChange={handleChange} required containerClassName="flex-1" />
-            <InputField label="Heading Highlight (Gradient)" name="headingHighlight" value={formData.headingHighlight} onChange={handleChange} required containerClassName="flex-1" />
+            <InputField
+              label="Heading Part 1 (Normal)"
+              name="headingPart1"
+              value={formData.headingPart1}
+              onChange={handleChange}
+              required
+              containerClassName="flex-1"
+            />
+            <InputField
+              label="Heading Highlight (Gradient)"
+              name="headingHighlight"
+              value={formData.headingHighlight}
+              onChange={handleChange}
+              required
+              containerClassName="flex-1"
+            />
           </div>
-          <TextAreaField label="Description" name="description" value={formData.description} onChange={handleChange} required rows={3} />
-          
+          <TextAreaField
+            label="Description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            required
+            rows={3}
+          />
+
           <div className="flex justify-end pt-4 border-t border-gray-100">
-            <SaveButton onClick={handleSave} disabled={isSaving} className="w-44 h-12" />
+            <SaveButton
+              onClick={handleSave}
+              disabled={isSaving}
+              className="w-44 h-12"
+            />
           </div>
         </div>
       )}
@@ -96,7 +130,7 @@ export function SourcingFeaturesCMS({ saveUrl }: { saveUrl: string }) {
   const [isSaving, setIsSaving] = useState(false);
 
   const [formData, setFormData] = useState({
-    features: [] as any[]
+    features: [] as any[],
   });
 
   useEffect(() => {
@@ -105,7 +139,7 @@ export function SourcingFeaturesCMS({ saveUrl }: { saveUrl: string }) {
         const sectionData = json.data?.["SourcingFeatures"];
         if (json.success && sectionData) {
           setFormData({
-            features: sectionData.features || []
+            features: sectionData.features || [],
           });
         }
       })
@@ -127,7 +161,10 @@ export function SourcingFeaturesCMS({ saveUrl }: { saveUrl: string }) {
       const res = await fetch(saveUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ section: "SourcingFeatures", content: formData })
+        body: JSON.stringify({
+          section: "SourcingFeatures",
+          content: formData,
+        }),
       });
       const json = await res.json();
       if (json.success) {
@@ -153,21 +190,51 @@ export function SourcingFeaturesCMS({ saveUrl }: { saveUrl: string }) {
       />
       {isOpen && (
         <div className="flex flex-col gap-6 pt-6">
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             {formData.features.map((feat, i) => (
-              <div key={i} className="border-b last:border-0 border-gray-100 pb-4 last:pb-0 flex flex-col gap-3">
-                <div className="text-xs font-bold text-gray-400">Feature Card #{i + 1}</div>
+              <CollapsibleCard
+                key={i}
+                title={`Feature Card #${i + 1}`}
+                subtitle={feat.title}
+                badgeColorClass="text-gray-500"
+              >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <InputField label="Title" value={feat.title} onChange={(e) => handleFeatureChange(i, "title", e.target.value)} required />
-                  <InputField label="Lucide Icon (e.g. Globe, Package, Wrench)" value={feat.icon} onChange={(e) => handleFeatureChange(i, "icon", e.target.value)} required />
+                  <InputField
+                    label="Title"
+                    value={feat.title}
+                    onChange={(e) =>
+                      handleFeatureChange(i, "title", e.target.value)
+                    }
+                    required
+                  />
+                  <InputField
+                    label="Lucide Icon (e.g. Globe, Package, Wrench)"
+                    value={feat.icon}
+                    onChange={(e) =>
+                      handleFeatureChange(i, "icon", e.target.value)
+                    }
+                    required
+                  />
                 </div>
-                <TextAreaField label="Description" value={feat.description} onChange={(e) => handleFeatureChange(i, "description", e.target.value)} required rows={2} />
-              </div>
+                <TextAreaField
+                  label="Description"
+                  value={feat.description}
+                  onChange={(e) =>
+                    handleFeatureChange(i, "description", e.target.value)
+                  }
+                  required
+                  rows={2}
+                />
+              </CollapsibleCard>
             ))}
           </div>
 
           <div className="flex justify-end pt-4 border-t border-gray-100">
-            <SaveButton onClick={handleSave} disabled={isSaving} className="w-44 h-12" />
+            <SaveButton
+              onClick={handleSave}
+              disabled={isSaving}
+              className="w-44 h-12"
+            />
           </div>
         </div>
       )}
@@ -185,7 +252,7 @@ export function SourcingAdvantageCMS({ saveUrl }: { saveUrl: string }) {
     headingHighlight: "",
     description: "",
     paragraphs: [] as string[],
-    cards: [] as any[]
+    cards: [] as any[],
   });
 
   useEffect(() => {
@@ -198,14 +265,16 @@ export function SourcingAdvantageCMS({ saveUrl }: { saveUrl: string }) {
             headingHighlight: sectionData.headingHighlight || "",
             description: sectionData.description || "",
             paragraphs: sectionData.paragraphs || [],
-            cards: sectionData.cards || []
+            cards: sectionData.cards || [],
           });
         }
       })
       .catch(console.error);
   }, [saveUrl]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -233,7 +302,10 @@ export function SourcingAdvantageCMS({ saveUrl }: { saveUrl: string }) {
       const res = await fetch(saveUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ section: "SourcingAdvantage", content: formData })
+        body: JSON.stringify({
+          section: "SourcingAdvantage",
+          content: formData,
+        }),
       });
       const json = await res.json();
       if (json.success) {
@@ -260,11 +332,31 @@ export function SourcingAdvantageCMS({ saveUrl }: { saveUrl: string }) {
       {isOpen && (
         <div className="flex flex-col gap-6 pt-6">
           <div className="flex flex-col md:flex-row gap-6 w-full">
-            <InputField label="Heading Part 1 (Normal)" name="headingPart1" value={formData.headingPart1} onChange={handleChange} required containerClassName="flex-1" />
-            <InputField label="Heading Highlight (Pink)" name="headingHighlight" value={formData.headingHighlight} onChange={handleChange} required containerClassName="flex-1" />
+            <InputField
+              label="Heading Part 1 (Normal)"
+              name="headingPart1"
+              value={formData.headingPart1}
+              onChange={handleChange}
+              required
+              containerClassName="flex-1"
+            />
+            <InputField
+              label="Heading Highlight (Pink)"
+              name="headingHighlight"
+              value={formData.headingHighlight}
+              onChange={handleChange}
+              required
+              containerClassName="flex-1"
+            />
           </div>
-          <TextAreaField label="Description" name="description" value={formData.description} onChange={handleChange} rows={2} />
-          
+          <TextAreaField
+            label="Description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            rows={2}
+          />
+
           <div className="border border-gray-100 p-4 rounded-xl flex flex-col gap-4">
             <h4 className="text-sm font-bold text-gray-700">Paragraphs</h4>
             {formData.paragraphs.map((p, i) => (
@@ -281,16 +373,35 @@ export function SourcingAdvantageCMS({ saveUrl }: { saveUrl: string }) {
 
           <div className="grid grid-cols-2 gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             {formData.cards.map((card, i) => (
-              <div key={i} className="flex flex-col gap-2 p-4 bg-white border border-gray-100 rounded-xl">
-                <div className="text-xs font-bold text-gray-400">Card #{i + 1}</div>
-                <InputField label="Title" value={card.title} onChange={(e) => handleCardChange(i, "title", e.target.value)} required />
-                <InputField label="Lucide Icon (e.g. ShieldCheck, Globe, Truck, Wrench)" value={card.icon} onChange={(e) => handleCardChange(i, "icon", e.target.value)} required />
+              <div
+                key={i}
+                className="flex flex-col gap-2 p-4 bg-white border border-gray-100 rounded-xl"
+              >
+                <div className="text-xs font-bold text-gray-400">
+                  Card #{i + 1}
+                </div>
+                <InputField
+                  label="Title"
+                  value={card.title}
+                  onChange={(e) => handleCardChange(i, "title", e.target.value)}
+                  required
+                />
+                <InputField
+                  label="Lucide Icon (e.g. ShieldCheck, Globe, Truck, Wrench)"
+                  value={card.icon}
+                  onChange={(e) => handleCardChange(i, "icon", e.target.value)}
+                  required
+                />
               </div>
             ))}
           </div>
 
           <div className="flex justify-end pt-4 border-t border-gray-100">
-            <SaveButton onClick={handleSave} disabled={isSaving} className="w-44 h-12" />
+            <SaveButton
+              onClick={handleSave}
+              disabled={isSaving}
+              className="w-44 h-12"
+            />
           </div>
         </div>
       )}

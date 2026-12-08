@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -173,26 +174,15 @@ export function CareersGalleryCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {formData.galleryList.map((item, idx) => (
-              <div
+              <CollapsibleCard
                 key={idx}
-                className="p-5 border border-gray-200 rounded-xl flex flex-col gap-4 relative bg-gray-50/20 group shadow-sm"
+                title={`Gallery Slot #${idx + 1}`}
+                subtitle={item.caption}
+                onDelete={() => removeImage(idx)}
+                deleteTitle="Remove Image Slot"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-[#a0004f] uppercase tracking-wider">
-                    Gallery Slot #{idx + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeImage(idx)}
-                    className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-500 p-1 rounded transition-colors cursor-pointer"
-                    title="Remove Image Slot"
-                  >
-                    <Trash2 size={15} />
-                  </button>
-                </div>
-
                 <ImagePickerField
                   label={`Gallery Image #${idx + 1}`}
                   value={item.image}
@@ -210,7 +200,7 @@ export function CareersGalleryCMS() {
                   placeholder="e.g. Team Celebration / Site Visit"
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

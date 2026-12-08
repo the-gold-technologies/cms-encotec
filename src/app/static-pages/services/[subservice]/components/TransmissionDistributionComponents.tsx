@@ -7,6 +7,7 @@ import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TextAreaField } from "@/components/TextAreaField";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 
 // 1. ConstructionHeroCMS
 export function ConstructionHeroCMS({ saveUrl }: { saveUrl: string }) {
@@ -219,15 +220,14 @@ export function ConstructionCapabilitiesCMS({ saveUrl }: { saveUrl: string }) {
             rows={2}
           />
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             {formData.capabilities.map((cap, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b last:border-0 border-gray-100 pb-4 last:pb-0 flex flex-col gap-3"
+                title={`Capability Card #${i + 1}`}
+                subtitle={cap.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400">
-                  Capability Card #{i + 1}
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -253,7 +253,7 @@ export function ConstructionCapabilitiesCMS({ saveUrl }: { saveUrl: string }) {
                   required
                   rows={2}
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -398,15 +398,14 @@ export function ProcessFlowCMS({ saveUrl }: { saveUrl: string }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             {formData.steps.map((step, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="flex flex-col gap-2 p-4 bg-white border border-gray-100 rounded-xl"
+                title={`Process Step #${i + 1}`}
+                subtitle={step.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400">
-                  Process Step #{i + 1}
-                </div>
                 <InputField
                   label="Title"
                   value={step.title}
@@ -426,7 +425,7 @@ export function ProcessFlowCMS({ saveUrl }: { saveUrl: string }) {
                   onChange={(e) => handleStepChange(i, "icon", e.target.value)}
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

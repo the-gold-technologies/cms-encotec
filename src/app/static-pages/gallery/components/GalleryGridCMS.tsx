@@ -9,7 +9,8 @@ import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ImagePickerField } from "@/components/ImagePickerField";
 import { uploadFiles } from "@/lib/uploadHelpers";
-import { Plus, Trash2, X, Tag } from "lucide-react";
+import { Plus, X, Tag } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 
 interface GalleryCardItem {
   id: number | string;
@@ -65,16 +66,23 @@ export function GalleryGridCMS() {
           const grid = json.data.GalleryGrid;
           if (grid.tagline !== undefined) setTagline(grid.tagline);
           if (grid.heading !== undefined) setHeading(grid.heading);
-          else if (grid.sectionTitle !== undefined) setHeading(grid.sectionTitle);
-          if (grid.sectionSubtitle !== undefined) setSectionSubtitle(grid.sectionSubtitle);
-          if (Array.isArray(grid.categories) && grid.categories.length > 0) setCategories(grid.categories);
+          else if (grid.sectionTitle !== undefined)
+            setHeading(grid.sectionTitle);
+          if (grid.sectionSubtitle !== undefined)
+            setSectionSubtitle(grid.sectionSubtitle);
+          if (Array.isArray(grid.categories) && grid.categories.length > 0)
+            setCategories(grid.categories);
           if (Array.isArray(grid.items)) setItems(grid.items);
         }
       })
       .catch(console.error);
   }, []);
 
-  const handleItemChange = (index: number, field: keyof GalleryCardItem, val: any) => {
+  const handleItemChange = (
+    index: number,
+    field: keyof GalleryCardItem,
+    val: any,
+  ) => {
     setItems((prev) => {
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: val };
@@ -120,7 +128,7 @@ export function GalleryGridCMS() {
             tag: String(item.tag || ""),
             description: String(item.description || ""),
           };
-        })
+        }),
       );
 
       const payload = {
@@ -194,7 +202,8 @@ export function GalleryGridCMS() {
                   Filter Categories ({categories.length})
                 </h4>
                 <p className="text-xs text-gray-500">
-                  Add or remove filter tabs shown on the website. Photos can be assigned to any of these categories.
+                  Add or remove filter tabs shown on the website. Photos can be
+                  assigned to any of these categories.
                 </p>
               </div>
 
@@ -259,7 +268,8 @@ export function GalleryGridCMS() {
                 Gallery Photos ({items.length})
               </h4>
               <p className="text-xs text-gray-500">
-                Upload images. Title, category, location, and description are all optional.
+                Upload images. Title, category, location, and description are
+                all optional.
               </p>
             </div>
             <button
@@ -271,30 +281,22 @@ export function GalleryGridCMS() {
             </button>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             {items.map((item, idx) => (
-              <div
+              <CollapsibleCard
                 key={item.id || idx}
-                className="p-6 rounded-2xl border border-gray-200 bg-gray-50/40 flex flex-col gap-4 relative"
+                title={`Photo #${idx + 1}`}
+                subtitle={item.title || item.category || undefined}
+                onDelete={() => handleRemoveItem(idx)}
+                deleteTitle="Delete Photo"
               >
-                <div className="flex items-center justify-between pb-2 border-b border-gray-100">
-                  <span className="text-xs font-bold text-brand-pink tracking-wider uppercase">
-                    Photo #{idx + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveItem(idx)}
-                    className="text-red-500 hover:text-red-700 p-1 flex items-center gap-1 text-xs font-medium cursor-pointer"
-                  >
-                    <Trash2 size={15} /> Delete Photo
-                  </button>
-                </div>
-
                 {/* Primary Image Upload Field */}
                 <ImagePickerField
                   label="Photo Image (Required)"
                   value={item.image}
-                  onChange={(img: File | string | null) => handleItemChange(idx, "image", img || "")}
+                  onChange={(img: File | string | null) =>
+                    handleItemChange(idx, "image", img || "")
+                  }
                 />
 
                 {/* Optional Metadata Fields */}
@@ -302,21 +304,31 @@ export function GalleryGridCMS() {
                   <InputField
                     label="Title / Caption (Optional)"
                     value={item.title || ""}
-                    onChange={(e) => handleItemChange(idx, "title", e.target.value)}
+                    onChange={(e) =>
+                      handleItemChange(idx, "title", e.target.value)
+                    }
                     placeholder="e.g. Supercritical Thermal Generation Unit"
                     containerClassName="md:col-span-2"
                   />
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-semibold text-gray-700">Category (Optional)</label>
+                    <label className="text-xs font-semibold text-gray-700">
+                      Category (Optional)
+                    </label>
                     <select
                       value={item.category || ""}
-                      onChange={(e) => handleItemChange(idx, "category", e.target.value)}
+                      onChange={(e) =>
+                        handleItemChange(idx, "category", e.target.value)
+                      }
                       className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-pink bg-white"
                     >
                       <option value="">(None / General)</option>
-                      {categories.filter((c) => c !== "All").map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
+                      {categories
+                        .filter((c) => c !== "All")
+                        .map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
                     </select>
                   </div>
                 </div>
@@ -325,13 +337,17 @@ export function GalleryGridCMS() {
                   <InputField
                     label="Facility / Location (Optional)"
                     value={item.location || ""}
-                    onChange={(e) => handleItemChange(idx, "location", e.target.value)}
+                    onChange={(e) =>
+                      handleItemChange(idx, "location", e.target.value)
+                    }
                     placeholder="e.g. Prayagraj Power Generation"
                   />
                   <InputField
                     label="Tag / Specification (Optional)"
                     value={item.tag || ""}
-                    onChange={(e) => handleItemChange(idx, "tag", e.target.value)}
+                    onChange={(e) =>
+                      handleItemChange(idx, "tag", e.target.value)
+                    }
                     placeholder="e.g. 3x660 MW BTG"
                   />
                 </div>
@@ -339,10 +355,12 @@ export function GalleryGridCMS() {
                 <TextAreaField
                   label="Description / Details (Optional — shown in lightbox)"
                   value={item.description || ""}
-                  onChange={(e) => handleItemChange(idx, "description", e.target.value)}
+                  onChange={(e) =>
+                    handleItemChange(idx, "description", e.target.value)
+                  }
                   placeholder="Optional details about this photo..."
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

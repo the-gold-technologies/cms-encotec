@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Trash2, Plus, Sparkles } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -26,30 +27,30 @@ const defaultFormData = {
       name: "",
       title: "",
       company: "",
-      initials: ""
+      initials: "",
     },
     {
       quote: "",
       name: "",
       title: "",
       company: "",
-      initials: ""
+      initials: "",
     },
     {
       quote: "",
       name: "",
       title: "",
       company: "",
-      initials: ""
+      initials: "",
     },
     {
       quote: "",
       name: "",
       title: "",
       company: "",
-      initials: ""
-    }
-  ]
+      initials: "",
+    },
+  ],
 };
 
 const mergeDefaults = (data: any) => {
@@ -80,7 +81,8 @@ export function TestimonialsSection({
   onToggle: controlledOnToggle,
 }: TestimonialsSectionProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
-  const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+  const isOpen =
+    controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
   const setIsOpen = (val: any) => {
     if (controlledOnToggle) {
       controlledOnToggle();
@@ -98,7 +100,9 @@ export function TestimonialsSection({
     } else {
       fetchWithCache(saveUrl)
         .then((json) => {
-          const sectionData = responseKey ? json.data?.[responseKey] : json.data;
+          const sectionData = responseKey
+            ? json.data?.[responseKey]
+            : json.data;
           if (json.success && sectionData) {
             setFormData(mergeDefaults(sectionData));
           }
@@ -107,15 +111,21 @@ export function TestimonialsSection({
     }
   }, [initialData, saveUrl, responseKey]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFieldChange = (index: number, field: keyof TestimonialItem, value: string) => {
+  const handleFieldChange = (
+    index: number,
+    field: keyof TestimonialItem,
+    value: string,
+  ) => {
     setFormData((prev) => {
       const updated = prev.testimonials.map((t, idx) =>
-        idx === index ? { ...t, [field]: value } : t
+        idx === index ? { ...t, [field]: value } : t,
       );
       return { ...prev, testimonials: updated };
     });
@@ -150,9 +160,12 @@ export function TestimonialsSection({
     if (!formData.heading?.trim()) errs.push("Heading is required");
 
     formData.testimonials.forEach((t, idx) => {
-      if (!t.quote?.trim()) errs.push(`Quote is required for Testimonial ${idx + 1}`);
-      if (!t.name?.trim()) errs.push(`Name is required for Testimonial ${idx + 1}`);
-      if (!t.initials?.trim()) errs.push(`Initials are required for Testimonial ${idx + 1}`);
+      if (!t.quote?.trim())
+        errs.push(`Quote is required for Testimonial ${idx + 1}`);
+      if (!t.name?.trim())
+        errs.push(`Name is required for Testimonial ${idx + 1}`);
+      if (!t.initials?.trim())
+        errs.push(`Initials are required for Testimonial ${idx + 1}`);
     });
 
     if (errs.length > 0) {
@@ -205,7 +218,6 @@ export function TestimonialsSection({
         >
           <div className="overflow-hidden">
             <div className="flex flex-col gap-8 pt-6 animate-in fade-in duration-500">
-              
               {/* Header Fields */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50/20 border border-gray-100 p-6 rounded-2xl">
                 <InputField
@@ -243,31 +255,26 @@ export function TestimonialsSection({
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-6 mt-2">
+                <div className="flex flex-col gap-4 mt-2">
                   {formData.testimonials.map((testimonial, idx) => (
-                    <div
+                    <CollapsibleCard
                       key={idx}
-                      className="flex flex-col gap-4 bg-gray-50/40 p-6 border border-gray-100 rounded-3xl shadow-sm relative"
+                      title={`Testimonial Card ${idx + 1}`}
+                      subtitle={
+                        testimonial.name
+                          ? `${testimonial.name}${testimonial.company ? ` — ${testimonial.company}` : ""}`
+                          : undefined
+                      }
+                      onDelete={() => removeTestimonial(idx)}
+                      deleteTitle="Remove Testimonial"
                     >
-                      <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">
-                          Testimonial Card {idx + 1}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeTestimonial(idx)}
-                          className="text-red-500 hover:text-red-600 p-1.5 bg-red-50 hover:bg-red-100 rounded-lg transition-all cursor-pointer"
-                          title="Remove Testimonial"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <InputField
                           label="Author Name"
                           value={testimonial.name}
-                          onChange={(e) => handleFieldChange(idx, "name", e.target.value)}
+                          onChange={(e) =>
+                            handleFieldChange(idx, "name", e.target.value)
+                          }
                           placeholder="e.g. Rajesh Mehta"
                           containerClassName="md:col-span-2"
                           required
@@ -275,20 +282,26 @@ export function TestimonialsSection({
                         <InputField
                           label="Initials"
                           value={testimonial.initials}
-                          onChange={(e) => handleFieldChange(idx, "initials", e.target.value)}
+                          onChange={(e) =>
+                            handleFieldChange(idx, "initials", e.target.value)
+                          }
                           placeholder="e.g. RM"
                           required
                         />
                         <InputField
                           label="Company / Affiliation"
                           value={testimonial.company}
-                          onChange={(e) => handleFieldChange(idx, "company", e.target.value)}
+                          onChange={(e) =>
+                            handleFieldChange(idx, "company", e.target.value)
+                          }
                           placeholder="e.g. National Thermal Power"
                         />
                         <InputField
                           label="Job Title"
                           value={testimonial.title}
-                          onChange={(e) => handleFieldChange(idx, "title", e.target.value)}
+                          onChange={(e) =>
+                            handleFieldChange(idx, "title", e.target.value)
+                          }
                           placeholder="e.g. Senior Vice President"
                           containerClassName="md:col-span-4"
                         />
@@ -297,12 +310,14 @@ export function TestimonialsSection({
                       <TextAreaField
                         label="Testimonial Quote"
                         value={testimonial.quote}
-                        onChange={(e) => handleFieldChange(idx, "quote", e.target.value)}
+                        onChange={(e) =>
+                          handleFieldChange(idx, "quote", e.target.value)
+                        }
                         placeholder="Quote text details..."
                         rows={3}
                         required
                       />
-                    </div>
+                    </CollapsibleCard>
                   ))}
                 </div>
               </div>
@@ -315,7 +330,6 @@ export function TestimonialsSection({
                   className="w-44 h-12 text-sm"
                 />
               </div>
-
             </div>
           </div>
         </div>

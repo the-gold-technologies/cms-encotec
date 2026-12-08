@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -42,7 +43,7 @@ export function CultureValuesCMS() {
               data.values.map((item: any) => ({
                 title: item?.title || "",
                 description: item?.description || item?.desc || "",
-              }))
+              })),
             );
           } else {
             const legacy: ValuePillar[] = [];
@@ -68,9 +69,13 @@ export function CultureValuesCMS() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleValueChange = (index: number, field: keyof ValuePillar, value: string) => {
+  const handleValueChange = (
+    index: number,
+    field: keyof ValuePillar,
+    value: string,
+  ) => {
     setValuesList((prev) =>
-      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
     );
   };
 
@@ -159,7 +164,10 @@ export function CultureValuesCMS() {
 
           <div className="flex items-center justify-between border-b border-gray-100 pb-3 mt-2">
             <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">
-              Culture Value Pillars <span className="text-neutral-600 font-semibold">({valuesList.length})</span>
+              Culture Value Pillars{" "}
+              <span className="text-neutral-600 font-semibold">
+                ({valuesList.length})
+              </span>
             </span>
             <button
               type="button"
@@ -171,41 +179,36 @@ export function CultureValuesCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {valuesList.map((val, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="p-5 bg-gray-50/20 border border-gray-100 rounded-xl flex flex-col gap-4 relative group"
+                title={`Value pillar ${i + 1}`}
+                subtitle={val.title}
+                badgeColorClass="text-neutral-500"
+                onDelete={() => deleteValue(i)}
+                deleteTitle="Delete Value Pillar"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
-                    Value pillar {i + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => deleteValue(i)}
-                    className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-500 p-1 rounded transition-colors cursor-pointer"
-                    title="Delete Value Pillar"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
                 <InputField
                   label="Pillar Title"
                   name={`value${i + 1}Title`}
                   value={val.title}
-                  onChange={(e) => handleValueChange(i, "title", e.target.value)}
+                  onChange={(e) =>
+                    handleValueChange(i, "title", e.target.value)
+                  }
                   required
                 />
                 <TextAreaField
                   label="Pillar Description"
                   name={`value${i + 1}Desc`}
                   value={val.description}
-                  onChange={(e) => handleValueChange(i, "description", e.target.value)}
+                  onChange={(e) =>
+                    handleValueChange(i, "description", e.target.value)
+                  }
                   rows={2}
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

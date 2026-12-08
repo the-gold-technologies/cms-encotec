@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -188,20 +189,15 @@ export function StrategicPartnersCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {formData.partnersList.map((partner, idx) => (
-              <div
+              <CollapsibleCard
                 key={idx}
-                className="p-4 border border-gray-100 rounded-xl flex flex-col gap-4 relative"
+                title={`Partner #${idx + 1}`}
+                subtitle={partner.name}
+                onDelete={() => removePartner(idx)}
+                deleteTitle="Remove Partner"
               >
-                <button
-                  onClick={() => removePartner(idx)}
-                  className="absolute top-2 right-2 text-gray-400 hover:text-red-500 transition-colors"
-                  title="Remove Partner"
-                >
-                  <Trash2 size={16} />
-                </button>
-
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="md:col-span-2">
                     <InputField
@@ -236,7 +232,7 @@ export function StrategicPartnersCMS() {
                   }
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

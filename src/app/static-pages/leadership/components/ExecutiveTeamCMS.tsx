@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -58,7 +59,7 @@ export function ExecutiveTeamCMS() {
                 bio: item?.bio || "",
                 tags: item?.tags || "",
                 image: item?.image || "",
-              }))
+              })),
             );
           } else {
             // Fallback from legacy exec1..exec3
@@ -91,10 +92,10 @@ export function ExecutiveTeamCMS() {
   const handleExecChange = (
     index: number,
     field: keyof ExecutiveMember,
-    value: any
+    value: any,
   ) => {
     setExecutivesList((prev) =>
-      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
     );
   };
 
@@ -127,7 +128,7 @@ export function ExecutiveTeamCMS() {
             ...exec,
             image: imageUrl,
           };
-        })
+        }),
       );
 
       const payload: any = {
@@ -201,7 +202,10 @@ export function ExecutiveTeamCMS() {
           {/* Executive Cards Header */}
           <div className="flex items-center justify-between border-b border-gray-100 pb-3 mt-2">
             <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">
-              Executive Members <span className="text-blue-500 font-semibold">({executivesList.length})</span>
+              Executive Members{" "}
+              <span className="text-blue-500 font-semibold">
+                ({executivesList.length})
+              </span>
             </span>
             <button
               type="button"
@@ -213,32 +217,28 @@ export function ExecutiveTeamCMS() {
             </button>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
             {executivesList.map((exec, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="p-6 bg-gray-50/50 border border-gray-100 rounded-xl flex flex-col gap-4 relative group shadow-sm"
+                title={`Executive Member ${i + 1}`}
+                subtitle={
+                  exec.name
+                    ? `${exec.name}${exec.role ? ` — ${exec.role}` : ""}`
+                    : undefined
+                }
+                badgeColorClass="text-blue-500"
+                onDelete={() => deleteExecutive(i)}
+                deleteTitle="Delete Executive Member"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-blue-500 uppercase tracking-wider">
-                    Executive Member {i + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => deleteExecutive(i)}
-                    className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-500 p-1 rounded transition-colors cursor-pointer"
-                    title="Delete Executive Member"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Name"
                     name={`execName${i}`}
                     value={exec.name}
-                    onChange={(e) => handleExecChange(i, "name", e.target.value)}
+                    onChange={(e) =>
+                      handleExecChange(i, "name", e.target.value)
+                    }
                     placeholder="e.g. Arun Kumar Sarna"
                     required
                   />
@@ -246,7 +246,9 @@ export function ExecutiveTeamCMS() {
                     label="Role / Title"
                     name={`execRole${i}`}
                     value={exec.role}
-                    onChange={(e) => handleExecChange(i, "role", e.target.value)}
+                    onChange={(e) =>
+                      handleExecChange(i, "role", e.target.value)
+                    }
                     placeholder="e.g. Managing Director"
                     required
                   />
@@ -274,7 +276,7 @@ export function ExecutiveTeamCMS() {
                   onChange={(e) => handleExecChange(i, "tags", e.target.value)}
                   placeholder="e.g. Strategic Leadership, Business Development"
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

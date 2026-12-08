@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -18,7 +19,12 @@ interface HeadProfile {
   image?: File | string | null;
 }
 
-const emptyHead = (): HeadProfile => ({ name: "", role: "", bio: "", image: "" });
+const emptyHead = (): HeadProfile => ({
+  name: "",
+  role: "",
+  bio: "",
+  image: "",
+});
 
 const defaultFormData = {
   tagline: "",
@@ -48,7 +54,7 @@ export function SeniorLeadershipCMS() {
                 role: item?.role || "",
                 bio: item?.bio || "",
                 image: item?.image || "",
-              }))
+              })),
             );
           } else {
             const legacy: HeadProfile[] = [];
@@ -76,9 +82,13 @@ export function SeniorLeadershipCMS() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleHeadChange = (index: number, field: keyof HeadProfile, value: any) => {
+  const handleHeadChange = (
+    index: number,
+    field: keyof HeadProfile,
+    value: any,
+  ) => {
     setHeadsList((prev) =>
-      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
     );
   };
 
@@ -111,7 +121,7 @@ export function SeniorLeadershipCMS() {
             ...head,
             image: imageUrl,
           };
-        })
+        }),
       );
 
       const payload: any = {
@@ -174,7 +184,10 @@ export function SeniorLeadershipCMS() {
 
           <div className="flex items-center justify-between border-b border-gray-100 pb-3 mt-2">
             <span className="text-xs font-bold text-gray-700 uppercase tracking-wider">
-              Department Head Profiles <span className="text-neutral-600 font-semibold">({headsList.length})</span>
+              Department Head Profiles{" "}
+              <span className="text-neutral-600 font-semibold">
+                ({headsList.length})
+              </span>
             </span>
             <button
               type="button"
@@ -186,25 +199,20 @@ export function SeniorLeadershipCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {headsList.map((head, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="p-5 bg-gray-50/30 border border-gray-100 rounded-xl flex flex-col gap-4 relative group"
+                title={`Head profile ${i + 1}`}
+                subtitle={
+                  head.name
+                    ? `${head.name}${head.role ? ` — ${head.role}` : ""}`
+                    : undefined
+                }
+                badgeColorClass="text-neutral-500"
+                onDelete={() => deleteHead(i)}
+                deleteTitle="Delete Head Profile"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
-                    Head profile {i + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => deleteHead(i)}
-                    className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-500 p-1 rounded transition-colors cursor-pointer"
-                    title="Delete Head Profile"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
                 <InputField
                   label="Name"
                   name={`leader${i + 1}Name`}
@@ -233,7 +241,7 @@ export function SeniorLeadershipCMS() {
                   rows={3}
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

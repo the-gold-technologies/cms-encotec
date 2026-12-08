@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { TextAreaField } from "@/components/TextAreaField";
@@ -15,29 +16,29 @@ const defaultFormData = {
   membershipsList: [
     {
       name: "",
-      year: ""
+      year: "",
     },
     {
       name: "",
-      year: ""
+      year: "",
     },
     {
       name: "",
-      year: ""
+      year: "",
     },
     {
       name: "",
-      year: ""
+      year: "",
     },
     {
       name: "",
-      year: ""
+      year: "",
     },
     {
       name: "",
-      year: ""
-    }
-  ]
+      year: "",
+    },
+  ],
 };
 
 export function IndustryMembershipsCMS() {
@@ -55,7 +56,11 @@ export function IndustryMembershipsCMS() {
       .catch(console.error);
   }, []);
 
-  const handleMembershipChange = (index: number, field: "name" | "year", value: string) => {
+  const handleMembershipChange = (
+    index: number,
+    field: "name" | "year",
+    value: string,
+  ) => {
     setFormData((prev) => {
       const updatedList = [...prev.membershipsList];
       updatedList[index] = { ...updatedList[index], [field]: value };
@@ -66,7 +71,7 @@ export function IndustryMembershipsCMS() {
   const addMembership = () => {
     setFormData((prev) => ({
       ...prev,
-      membershipsList: [...prev.membershipsList, { name: "", year: "" }]
+      membershipsList: [...prev.membershipsList, { name: "", year: "" }],
     }));
     toast.success("Added new membership slot");
   };
@@ -78,7 +83,7 @@ export function IndustryMembershipsCMS() {
     }
     setFormData((prev) => ({
       ...prev,
-      membershipsList: prev.membershipsList.filter((_, i) => i !== index)
+      membershipsList: prev.membershipsList.filter((_, i) => i !== index),
     }));
   };
 
@@ -96,7 +101,9 @@ export function IndustryMembershipsCMS() {
       });
       const json = await res.json();
       if (json.success) {
-        toast.success("Industry Memberships saved successfully!", { id: toastId });
+        toast.success("Industry Memberships saved successfully!", {
+          id: toastId,
+        });
       } else {
         toast.error(json.error || "Save failed.", { id: toastId });
       }
@@ -108,7 +115,9 @@ export function IndustryMembershipsCMS() {
     }
   };
 
-  const handleFieldChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleFieldChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -140,7 +149,9 @@ export function IndustryMembershipsCMS() {
           />
 
           <div className="flex justify-between items-center">
-            <span className="text-sm font-semibold text-gray-700">Memberships ({formData.membershipsList.length})</span>
+            <span className="text-sm font-semibold text-gray-700">
+              Memberships ({formData.membershipsList.length})
+            </span>
             <button
               onClick={addMembership}
               className="flex items-center gap-2 px-3 py-1.5 bg-brand-pink text-white rounded text-xs font-semibold hover:bg-[#a0004f] transition-all"
@@ -149,22 +160,22 @@ export function IndustryMembershipsCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {formData.membershipsList.map((item, idx) => (
-              <div key={idx} className="p-4 border border-gray-100 rounded-xl flex flex-col gap-4 relative">
-                <button
-                  onClick={() => removeMembership(idx)}
-                  className="absolute top-2 right-2 text-gray-400 hover:text-red-500 transition-colors"
-                  title="Remove Membership"
-                >
-                  <Trash2 size={16} />
-                </button>
-
+              <CollapsibleCard
+                key={idx}
+                title={`Membership #${idx + 1}`}
+                subtitle={item.name}
+                onDelete={() => removeMembership(idx)}
+                deleteTitle="Remove Membership"
+              >
                 <InputField
                   label={`Membership #${idx + 1} Name`}
                   name={`name-${idx}`}
                   value={item.name}
-                  onChange={(e) => handleMembershipChange(idx, "name", e.target.value)}
+                  onChange={(e) =>
+                    handleMembershipChange(idx, "name", e.target.value)
+                  }
                   required
                 />
 
@@ -172,10 +183,12 @@ export function IndustryMembershipsCMS() {
                   label="Joining Year (e.g. 2010)"
                   name={`year-${idx}`}
                   value={item.year}
-                  onChange={(e) => handleMembershipChange(idx, "year", e.target.value)}
+                  onChange={(e) =>
+                    handleMembershipChange(idx, "year", e.target.value)
+                  }
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

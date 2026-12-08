@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -15,29 +16,29 @@ const defaultFormData = {
   benefitsList: [
     {
       title: "",
-      description: ""
+      description: "",
     },
     {
       title: "",
-      description: ""
+      description: "",
     },
     {
       title: "",
-      description: ""
+      description: "",
     },
     {
       title: "",
-      description: ""
+      description: "",
     },
     {
       title: "",
-      description: ""
+      description: "",
     },
     {
       title: "",
-      description: ""
-    }
-  ]
+      description: "",
+    },
+  ],
 };
 
 export function CareersBenefitsCMS() {
@@ -156,20 +157,15 @@ export function CareersBenefitsCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {formData.benefitsList.map((benefit, idx) => (
-              <div
+              <CollapsibleCard
                 key={idx}
-                className="p-4 border border-gray-100 rounded-xl flex flex-col gap-4 relative"
+                title={`Benefit #${idx + 1}`}
+                subtitle={benefit.title}
+                onDelete={() => removeBenefit(idx)}
+                deleteTitle="Remove Benefit"
               >
-                <button
-                  onClick={() => removeBenefit(idx)}
-                  className="absolute top-2 right-2 text-gray-400 hover:text-red-500 transition-colors"
-                  title="Remove Benefit"
-                >
-                  <Trash2 size={16} />
-                </button>
-
                 <InputField
                   label={`Benefit #${idx + 1} Title`}
                   name={`title-${idx}`}
@@ -190,7 +186,7 @@ export function CareersBenefitsCMS() {
                   rows={2}
                   required
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

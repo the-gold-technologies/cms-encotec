@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import toast from "react-hot-toast";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -29,6 +30,8 @@ export function CareersOpenPositionsCMS() {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(defaultFormData);
   const [isSaving, setIsSaving] = useState(false);
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
   useEffect(() => {
     fetchWithCache("/api/careers")
@@ -87,6 +90,22 @@ export function CareersOpenPositionsCMS() {
       jobsList: prev.jobsList.filter((_, i) => i !== index),
     }));
     toast.success("Removed vacancy card");
+  };
+
+  const moveJob = (fromIndex: number, toIndex: number) => {
+    if (
+      toIndex < 0 ||
+      toIndex >= formData.jobsList.length ||
+      fromIndex === toIndex
+    ) {
+      return;
+    }
+    setFormData((prev) => {
+      const updated = [...prev.jobsList];
+      const [moved] = updated.splice(fromIndex, 1);
+      updated.splice(toIndex, 0, moved);
+      return { ...prev, jobsList: updated };
+    });
   };
 
   const handleSave = async () => {
@@ -161,25 +180,37 @@ export function CareersOpenPositionsCMS() {
               </div>
             ) : (
               formData.jobsList.map((job, idx) => (
-                <div
+                <CollapsibleCard
                   key={idx}
-                  className="p-6 border border-gray-200 rounded-xl flex flex-col gap-4 relative bg-gray-50/30 group shadow-sm"
+                  count={idx + 1}
+                  title={`Position Vacancy #${idx + 1}`}
+                  subtitle={job.title || "Untitled Position"}
+                  onDelete={() => removeJob(idx)}
+                  deleteTitle="Delete Position"
+                  onMoveUp={() => moveJob(idx, idx - 1)}
+                  onMoveDown={() => moveJob(idx, idx + 1)}
+                  canMoveUp={idx > 0}
+                  canMoveDown={idx < formData.jobsList.length - 1}
+                  draggable
+                  onDragStart={() => setDraggedIndex(idx)}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (dragOverIndex !== idx) setDragOverIndex(idx);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (draggedIndex !== null) {
+                      moveJob(draggedIndex, idx);
+                    }
+                    setDraggedIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  onDragEnd={() => {
+                    setDraggedIndex(null);
+                    setDragOverIndex(null);
+                  }}
+                  isDragOver={dragOverIndex === idx && draggedIndex !== idx}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#a0004f] uppercase tracking-wider">
-                      Position Vacancy #{idx + 1}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => removeJob(idx)}
-                      className="flex items-center gap-1 text-xs font-semibold text-gray-400 hover:text-red-600 bg-white border border-gray-200 hover:border-red-200 hover:bg-red-50/50 px-2.5 py-1 rounded-md transition-all cursor-pointer"
-                      title="Delete Position"
-                    >
-                      <Trash2 size={14} />
-                      <span>Delete</span>
-                    </button>
-                  </div>
-
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <InputField
                       label="Job Title"
@@ -230,7 +261,7 @@ export function CareersOpenPositionsCMS() {
                       handleJobChange(idx, "desc", newBlocks)
                     }
                   />
-                </div>
+                </CollapsibleCard>
               ))
             )}
           </div>

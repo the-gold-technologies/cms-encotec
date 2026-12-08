@@ -9,7 +9,8 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { TextAreaField } from "@/components/TextAreaField";
 import { uploadFiles } from "@/lib/uploadHelpers";
 import { ImagePickerField } from "@/components/ImagePickerField";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 
 // 1. EngineeringHeroCMS
 export function EngineeringHeroCMS({ saveUrl }: { saveUrl: string }) {
@@ -451,18 +452,17 @@ export function CapabilitiesSectionCMS({ saveUrl }: { saveUrl: string }) {
             rows={2}
           />
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <h4 className="text-sm font-bold text-gray-700">
               Capabilities List
             </h4>
             {formData.capabilities.map((cap, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b border-gray-100 pb-6 last:border-0 last:pb-0 flex flex-col gap-4"
+                title={`Capability Card #${i + 1}`}
+                subtitle={cap.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400 uppercase">
-                  Capability Card #{i + 1}
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -497,7 +497,7 @@ export function CapabilitiesSectionCMS({ saveUrl }: { saveUrl: string }) {
                   onChange={(val) => handleCardImageUpload(i, val as File)}
                   containerClassName="w-full"
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -660,7 +660,9 @@ export function ProcessSectionCMS({ saveUrl }: { saveUrl: string }) {
 
           <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <div className="flex items-center justify-between">
-              <h4 className="text-sm font-bold text-gray-700">Steps List ({formData.steps.length})</h4>
+              <h4 className="text-sm font-bold text-gray-700">
+                Steps List ({formData.steps.length})
+              </h4>
               <button
                 type="button"
                 onClick={addStep}
@@ -670,23 +672,14 @@ export function ProcessSectionCMS({ saveUrl }: { saveUrl: string }) {
               </button>
             </div>
             {formData.steps.map((step, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b border-gray-100 pb-6 last:border-0 last:pb-0 flex flex-col gap-4"
+                title={`Step #${i + 1}`}
+                subtitle={step.title}
+                badgeColorClass="text-gray-500"
+                onDelete={() => deleteStep(i)}
+                deleteTitle="Delete Step"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-gray-400 uppercase">
-                    Step #{i + 1}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => deleteStep(i)}
-                    title="Delete Step"
-                    className="p-1 text-gray-400 hover:text-red-500 rounded transition-colors cursor-pointer"
-                  >
-                    <Trash2 size={16} />
-                  </button>
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -721,7 +714,7 @@ export function ProcessSectionCMS({ saveUrl }: { saveUrl: string }) {
                   onChange={(val) => handleStepImageUpload(i, val as File)}
                   containerClassName="w-full"
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -1167,18 +1160,17 @@ export function ValueSectionCMS({ saveUrl }: { saveUrl: string }) {
             rows={2}
           />
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <h4 className="text-sm font-bold text-gray-700">
               Value Statements
             </h4>
             {formData.values.map((v, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b last:border-0 border-gray-100 pb-4 last:pb-0 flex flex-col gap-3"
+                title={`Statement Card #${i + 1}`}
+                subtitle={v.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400">
-                  Statement Card #{i + 1}
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -1206,7 +1198,7 @@ export function ValueSectionCMS({ saveUrl }: { saveUrl: string }) {
                   required
                   rows={2}
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -1332,16 +1324,15 @@ export function RelatedServicesSectionCMS({ saveUrl }: { saveUrl: string }) {
             required
           />
 
-          <div className="flex flex-col gap-6 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
+          <div className="flex flex-col gap-4 border border-gray-100 p-6 rounded-2xl bg-gray-50/20">
             <h4 className="text-sm font-bold text-gray-700">Services Cards</h4>
             {formData.services.map((ser, i) => (
-              <div
+              <CollapsibleCard
                 key={i}
-                className="border-b last:border-0 border-gray-100 pb-4 last:pb-0 flex flex-col gap-3"
+                title={`Card #${i + 1}`}
+                subtitle={ser.title}
+                badgeColorClass="text-gray-500"
               >
-                <div className="text-xs font-bold text-gray-400">
-                  Card #{i + 1}
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <InputField
                     label="Title"
@@ -1378,7 +1369,7 @@ export function RelatedServicesSectionCMS({ saveUrl }: { saveUrl: string }) {
                     containerClassName="w-full"
                   />
                 </div>
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 

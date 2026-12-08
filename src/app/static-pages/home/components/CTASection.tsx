@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { CloudUpload, Link, Plus, Trash2 } from "lucide-react";
+import { CloudUpload, Link, Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -365,24 +366,14 @@ export function CTASection({
                           : certificate.src;
 
                       return (
-                        <div
+                        <CollapsibleCard
                           key={index}
-                          className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4"
+                          title={`Certificate #${index + 1}`}
+                          subtitle={certificate.alt}
+                          badgeColorClass="text-gray-500"
+                          onDelete={() => removeCertificate(index)}
+                          deleteTitle="Remove certificate"
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                              Certificate #{index + 1}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => removeCertificate(index)}
-                              className="rounded-xl bg-red-50 p-2 text-red-500 hover:bg-red-100"
-                              title="Remove certificate"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-
                           <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-[120px_1fr]">
                             <label className="flex h-28 cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-gray-200 hover:border-blue-500">
                               {preview ? (
@@ -437,7 +428,7 @@ export function CTASection({
                               />
                             </div>
                           </div>
-                        </div>
+                        </CollapsibleCard>
                       );
                     })
                   )}

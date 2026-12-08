@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { fetchWithCache } from "@/lib/apiCache";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { CollapsibleCard } from "@/components/CollapsibleCard";
 import toast from "react-hot-toast";
 import { InputField } from "@/components/InputField";
 import { SaveButton } from "@/components/SaveButton";
@@ -29,7 +30,8 @@ export interface CertItem {
 const defaultFormData = {
   tagline: "QUALITY POLICY & ACCREDITATION",
   heading: "Triple ISO Integrated Management System",
-  description: "Certified by Universal Certification Services (UCSPL) and internationally accredited under IAF & KAB standards.",
+  description:
+    "Certified by Universal Certification Services (UCSPL) and internationally accredited under IAF & KAB standards.",
   certificationsList: [
     {
       id: "iso-9001",
@@ -91,7 +93,8 @@ export function CertificationsGridCMS() {
             heading: fetched.heading || defaultFormData.heading,
             description: fetched.description || defaultFormData.description,
             certificationsList:
-              fetched.certificationsList && fetched.certificationsList.length > 0
+              fetched.certificationsList &&
+              fetched.certificationsList.length > 0
                 ? fetched.certificationsList
                 : defaultFormData.certificationsList,
           });
@@ -103,7 +106,7 @@ export function CertificationsGridCMS() {
   const handleCertChange = (
     index: number,
     field: keyof CertItem,
-    value: any
+    value: any,
   ) => {
     setFormData((prev) => {
       const updatedList = [...prev.certificationsList];
@@ -164,7 +167,7 @@ export function CertificationsGridCMS() {
             ...cert,
             image: imageUrl,
           };
-        })
+        }),
       );
 
       const finalPayload = {
@@ -254,26 +257,16 @@ export function CertificationsGridCMS() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-8">
+          <div className="flex flex-col gap-4">
             {formData.certificationsList.map((cert, idx) => (
-              <div
+              <CollapsibleCard
                 key={idx}
-                className="p-6 border border-gray-200 rounded-2xl flex flex-col gap-5 bg-gray-50/40 relative shadow-sm"
+                title={`Certificate #${idx + 1}`}
+                subtitle={cert.title || "Untitled Certificate"}
+                badgeColorClass="text-blue-600"
+                onDelete={() => removeCert(idx)}
+                deleteTitle="Remove Certificate"
               >
-                <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                  <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-                    Certificate #{idx + 1}: {cert.title || "Untitled Certificate"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeCert(idx)}
-                    className="flex items-center gap-1 text-xs text-red-500 hover:text-red-700 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors"
-                    title="Remove Certificate"
-                  >
-                    <Trash2 size={14} /> Delete
-                  </button>
-                </div>
-
                 {/* Cloudinary Image Picker */}
                 <ImagePickerField
                   label={`Certificate Document Image (Cloudinary)`}
@@ -286,13 +279,17 @@ export function CertificationsGridCMS() {
                   <InputField
                     label="Title (e.g. ISO 9001:2015)"
                     value={cert.title}
-                    onChange={(e) => handleCertChange(idx, "title", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "title", e.target.value)
+                    }
                     required
                   />
                   <InputField
                     label="Category (e.g. Quality Assurance)"
                     value={cert.category}
-                    onChange={(e) => handleCertChange(idx, "category", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "category", e.target.value)
+                    }
                     required
                   />
                 </div>
@@ -301,19 +298,25 @@ export function CertificationsGridCMS() {
                   <InputField
                     label="Certificate Number"
                     value={cert.certNumber || ""}
-                    onChange={(e) => handleCertChange(idx, "certNumber", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "certNumber", e.target.value)
+                    }
                     placeholder="e.g. UCSPL09802500815"
                   />
                   <InputField
                     label="Issue Date"
                     value={cert.issueDate || ""}
-                    onChange={(e) => handleCertChange(idx, "issueDate", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "issueDate", e.target.value)
+                    }
                     placeholder="e.g. 28/03/2025"
                   />
                   <InputField
                     label="Expiry Date"
                     value={cert.expiryDate || ""}
-                    onChange={(e) => handleCertChange(idx, "expiryDate", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "expiryDate", e.target.value)
+                    }
                     placeholder="e.g. 27/03/2028"
                   />
                 </div>
@@ -322,13 +325,17 @@ export function CertificationsGridCMS() {
                   <InputField
                     label="Issuing Agency"
                     value={cert.issuer || ""}
-                    onChange={(e) => handleCertChange(idx, "issuer", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "issuer", e.target.value)
+                    }
                     placeholder="e.g. Universal Certification Services Private Limited"
                   />
                   <InputField
                     label="Accreditation (e.g. IAF & KAB)"
                     value={cert.accreditation || ""}
-                    onChange={(e) => handleCertChange(idx, "accreditation", e.target.value)}
+                    onChange={(e) =>
+                      handleCertChange(idx, "accreditation", e.target.value)
+                    }
                     placeholder="e.g. IAF & KAB (KAB-QC-80)"
                   />
                 </div>
@@ -336,11 +343,13 @@ export function CertificationsGridCMS() {
                 <TextAreaField
                   label="Registration Scope"
                   value={cert.scope || cert.desc || ""}
-                  onChange={(e) => handleCertChange(idx, "scope", e.target.value)}
+                  onChange={(e) =>
+                    handleCertChange(idx, "scope", e.target.value)
+                  }
                   placeholder="Scope of engineering & management services..."
                   rows={2}
                 />
-              </div>
+              </CollapsibleCard>
             ))}
           </div>
 
@@ -356,4 +365,3 @@ export function CertificationsGridCMS() {
     </div>
   );
 }
-

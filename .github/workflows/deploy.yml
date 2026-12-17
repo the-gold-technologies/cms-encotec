@@ -1,0 +1,46 @@
+name: Deploy Encotec CMS
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy CMS to VPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy through SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            set -e
+
+            cd /var/www/cms-encotec
+
+            echo "Pulling latest CMS code..."
+            git pull --ff-only origin main
+
+            echo "Installing dependencies..."
+            npm ci
+
+            echo "Generating Prisma client..."
+            npx prisma generate
+
+            echo "Building CMS..."
+            npm run build
+
+            echo "Reloading CMS process..."
+            pm2 reload cms-encotec --update-env
+
+            echo "Checking PM2 status..."
+            pm2 status cms-encotec
+
+            echo "Encotec CMS deployment completed successfully."

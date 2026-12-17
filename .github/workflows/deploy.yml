@@ -13,34 +13,68 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy through SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT }}
-          script: |
+      - name: Setup SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/encotec_key
+          chmod 600 ~/.ssh/encotec_key
+
+          ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Test SSH Connection
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          ssh -i ~/.ssh/encotec_key \
+            -p "$VPS_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" \
+            "echo 'SSH connection successful'"
+
+      - name: Deploy CMS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          ssh -i ~/.ssh/encotec_key \
+            -p "$VPS_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VPS_USER@$VPS_HOST" 'bash -se' <<'ENDSSH'
+
             set -e
 
             cd /var/www/cms-encotec
 
-            echo "Pulling latest CMS code..."
+            echo "===== Pulling latest code ====="
             git pull --ff-only origin main
 
-            echo "Installing dependencies..."
+            echo "===== Installing dependencies ====="
             npm ci
 
-            echo "Generating Prisma client..."
+            echo "===== Generating Prisma client ====="
             npx prisma generate
 
-            echo "Building CMS..."
+            echo "===== Building CMS ====="
             npm run build
 
-            echo "Reloading CMS process..."
+            echo "===== Reloading PM2 ====="
             pm2 reload cms-encotec --update-env
 
-            echo "Checking PM2 status..."
+            echo "===== Checking PM2 status ====="
             pm2 status cms-encotec
 
-            echo "Encotec CMS deployment completed successfully."
+            echo "===== CMS deployment completed successfully ====="
+
+          ENDSSH
